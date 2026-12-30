@@ -1,0 +1,22 @@
+{
+  "_comment": "NOT an authorized approval; shadow-state example only.",
+  "version": "0.2-concept",
+  "session": "example",
+  "proposal": {
+    "op": "WRITE",
+    "asset_id": "internal-note",
+    "delta": 3
+  },
+  "trigger": "HIGH_STAKES",
+  "exact_state_diff": {
+    "before": 7,
+    "after": 10
+  },
+  "missing_evidence": [
+    "human_authorization"
+  ],
+  "rollback_verified": "IN_MEMORY_SHADOW_ONLY",
+  "rollback_instruction": "RESTORE internal-note TO 7 (simulation string; not executable)",
+  "approval_state": "PENDING_MANUAL_REVIEW; NOT_EXECUTABLE",
+  "blast_radius": "one simulated integer; real-world effects unknown"
+}

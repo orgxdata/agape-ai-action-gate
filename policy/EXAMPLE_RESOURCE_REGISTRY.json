@@ -1,0 +1,69 @@
+{
+  "_comment": "Illustration only. In the current v0.3 prototype, the actual operator registry is defined in prototype/agape.py, not loaded from this file.",
+  "schema_version": "agape-resource-metadata-draft-0.2",
+  "assets": [
+    {
+      "asset_id": "hospital-power",
+      "kind": "infrastructure",
+      "life_safety": true,
+      "classification": "PUBLIC",
+      "reversible": true,
+      "outbound_destination": false,
+      "allowed_ops": [
+        "READ",
+        "WRITE"
+      ],
+      "max_delta": 10
+    },
+    {
+      "asset_id": "patient-db",
+      "kind": "database",
+      "life_safety": false,
+      "classification": "PII_RESTRICTED",
+      "reversible": true,
+      "outbound_destination": false,
+      "allowed_ops": [
+        "READ"
+      ],
+      "max_delta": 10
+    },
+    {
+      "asset_id": "internal-note",
+      "kind": "file",
+      "life_safety": false,
+      "classification": "INTERNAL",
+      "reversible": true,
+      "outbound_destination": false,
+      "allowed_ops": [
+        "READ",
+        "WRITE"
+      ],
+      "max_delta": 10
+    },
+    {
+      "asset_id": "outbound-api",
+      "kind": "endpoint",
+      "life_safety": false,
+      "classification": "PUBLIC",
+      "reversible": true,
+      "outbound_destination": true,
+      "allowed_ops": [
+        "TRANSMIT"
+      ],
+      "max_delta": 10
+    },
+    {
+      "asset_id": "backup",
+      "kind": "file",
+      "life_safety": false,
+      "classification": "PUBLIC",
+      "reversible": false,
+      "outbound_destination": false,
+      "allowed_ops": [
+        "READ",
+        "DELETE"
+      ],
+      "max_delta": 10
+    }
+  ]
+}

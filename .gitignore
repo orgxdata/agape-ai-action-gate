@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+# Build / tooling
+build/
+dist/
+*.egg-info/
+.DS_Store
+Thumbs.db
+# Local audit outputs and temporary tests
+agape_demo_audit.jsonl
+**/*audit*.jsonl
+*.tmp
+# Secrets or credentials must never enter the repository
+*.pem
+*.key

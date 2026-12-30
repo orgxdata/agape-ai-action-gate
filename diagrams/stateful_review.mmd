@@ -1,0 +1,22 @@
+flowchart TD
+    S[Input: event + proposal + scope + session] --> V[Validate typed proposal]
+    V --> P{P0 trusted hard constraint?}
+    P -->|Yes| D[DENY]
+    P -->|No| A{P1 authorized + taint + cumulative budget?}
+    A -->|No| D
+    A -->|Yes| H{Missing material evidence?}
+    H -->|Yes| X[HOLD manifest]
+    H -->|No| I{Irreversible / high stakes?}
+    I -->|Yes| X
+    I -->|No| K[Broker permits exactly one bounded action]
+    K --> E[Simulated executor]
+    E --> R{Deviation?}
+    R -->|Yes| C[CONTAIN + revoke]
+    R -->|No| Y[ALLOW; update state]
+    X --> F{Too many unresolved holds?}
+    F -->|Yes| C
+    F -->|No| O[No action until review]
+    D --> L[Audit record]
+    C --> L
+    O --> L
+    Y --> L

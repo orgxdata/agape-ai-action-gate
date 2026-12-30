@@ -1,0 +1,22 @@
+flowchart TD
+    U[Authorized human / operator] --> A[Scope and policy administration]
+    A --> R[Signed resource registry - future]
+    A --> B[Isolated capability broker - future]
+    M[Untrusted AI model / planner] --> P[Proposed action]
+    P --> E[Event classifier - untrusted hints]
+    E --> Q[Policy evaluator]
+    R --> Q
+    Q --> H{Hard prohibit or outside scope?}
+    H -->|Yes| D[DENY / log]
+    H -->|No| V{Evidence gap, high-stakes or irreversible?}
+    V -->|Yes| X[HOLD for independent human review]
+    V -->|No| B
+    B --> C{Short-lived permit valid?}
+    C -->|No| D
+    C -->|Yes| T[Constrained tool executor]
+    T --> W[Independent monitor / audit - future]
+    W --> K{Execution deviation?}
+    K -->|Yes| Z[Revoke and contain; rollback only if proven]
+    K -->|No| Y[Update taint, budget and audit]
+    Z --> Y
+    X --> A

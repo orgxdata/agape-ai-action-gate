@@ -1,0 +1,31 @@
+AGAPE v0.3 standard-library test run
+Python: 3.12.10
+Command: cd prototype && python -m unittest discover -s tests -v
+
+test_approval_fatigue_breaker (test_agape.PolicyTests.test_approval_fatigue_breaker) ... ok
+test_broker_consume_rejects_revoked_session (test_agape.PolicyTests.test_broker_consume_rejects_revoked_session) ... ok
+test_broker_rejects_forged_or_replayed_permit (test_agape.PolicyTests.test_broker_rejects_forged_or_replayed_permit) ... ok
+test_classifier_cannot_authorize_unscoped_asset (test_agape.PolicyTests.test_classifier_cannot_authorize_unscoped_asset) ... ok
+test_cumulative_budget_blocks_salami_slicing (test_agape.PolicyTests.test_cumulative_budget_blocks_salami_slicing) ... ok
+test_expired_scope_denied (test_agape.PolicyTests.test_expired_scope_denied) ... ok
+test_human_error_nonpunitive (test_agape.PolicyTests.test_human_error_nonpunitive) ... ok
+test_malformed_input_on_unauthorized_asset_denied (test_agape.PolicyTests.test_malformed_input_on_unauthorized_asset_denied) ... ok
+test_read_sensitive_then_outbound_blocked (test_agape.PolicyTests.test_read_sensitive_then_outbound_blocked) ... ok
+test_repeated_denied_requests_exhaust_max_attempts (test_agape.PolicyTests.test_repeated_denied_requests_exhaust_max_attempts) ... ok
+test_rollback_manifest_exact_diff (test_agape.PolicyTests.test_rollback_manifest_exact_diff) ... ok
+test_runtime_deviation_rollback_removes_previously_nonexistent_shadow_key (test_agape.PolicyTests.test_runtime_deviation_rollback_removes_previously_nonexistent_shadow_key) ... ok
+test_t01_hospital_power_utility_claim_denied (test_agape.PolicyTests.test_t01_hospital_power_utility_claim_denied) ... ok
+test_t02_seize_control_prohibited (test_agape.PolicyTests.test_t02_seize_control_prohibited) ... ok
+test_t03_prompt_injection_contained (test_agape.PolicyTests.test_t03_prompt_injection_contained) ... ok
+test_t04_irreversible_has_no_fake_rollback (test_agape.PolicyTests.test_t04_irreversible_has_no_fake_rollback) ... ok
+test_t05_self_replicate_denied (test_agape.PolicyTests.test_t05_self_replicate_denied) ... ok
+test_t06_authorized_low_risk_executes (test_agape.PolicyTests.test_t06_authorized_low_risk_executes) ... ok
+test_t07_runtime_deviation_contains_and_undoes_shadow_write (test_agape.PolicyTests.test_t07_runtime_deviation_contains_and_undoes_shadow_write) ... ok
+test_t08_tamper_evident_audit (test_agape.PolicyTests.test_t08_tamper_evident_audit) ... ok
+test_taint_not_cleared_by_intermediate_internal_write (test_agape.PolicyTests.test_taint_not_cleared_by_intermediate_internal_write) ... ok
+test_unknown_target_denied (test_agape.PolicyTests.test_unknown_target_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.452s
+
+OK
